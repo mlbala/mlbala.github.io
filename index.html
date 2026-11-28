@@ -116,13 +116,13 @@ ul { padding: 0; list-style: none; }
 .hero { padding: clamp(32px, 5.5vw, 72px) 0 clamp(64px, 9vw, 112px); }
 .hero .wrap { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 6vw, 80px); align-items: start; }
 .hero h1 {
-  font-size: clamp(44px, 5.8vw, 76px);
+  font-size: clamp(42px, 5.4vw, 72px);
   line-height: 0.98;
   letter-spacing: -0.035em;
   font-weight: 750;
   max-width: 13ch;
 }
-.lede { margin-top: 30px; font-size: clamp(19px, 1.7vw, 22px); line-height: 1.6; max-width: 34em; }
+.lede { margin-top: 30px; font-size: clamp(18px, 1.5vw, 20px); line-height: 1.6; max-width: 34em; }
 .nw { white-space: nowrap; }
 .claim { transition: background-color 0.3s ease; border-radius: 3px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 .claim.is-active { background: var(--found-bg); }
@@ -143,7 +143,7 @@ ul { padding: 0; list-style: none; }
 }
 .cite:hover { background: color-mix(in srgb, var(--cite) 12%, transparent); }
 .cite[aria-pressed="true"] { background: var(--cite); color: var(--cite-ink); }
-.status { margin-top: 32px; display: flex; gap: 10px; align-items: baseline; color: var(--ink-2); font-size: 16px; max-width: 34em; }
+.status { margin-top: 26px; display: flex; gap: 10px; align-items: baseline; color: var(--ink-2); font-size: 16px; max-width: 34em; }
 .status::before { content: ""; flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--found); transform: translateY(-1px); }
 .actions { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
 .btn {
@@ -230,7 +230,7 @@ ul { padding: 0; list-style: none; }
 .role { margin-top: 2px; color: var(--ink-2); font-size: 17px; }
 .role-points { margin-top: 14px; max-width: 40em; }
 .role-points li { position: relative; padding-left: 22px; margin-top: 8px; font-size: 16.5px; }
-.role-points li::before { content: ""; position: absolute; left: 3px; top: 0.72em; width: 7px; height: 1.5px; background: var(--ink-2); }
+.role-points li::before { content: ""; position: absolute; left: 3px; top: 0.72em; width: 8px; height: 2px; background: var(--ink-2); }
 .metric { font-weight: 650; }
 
 /* Skills */
@@ -261,17 +261,151 @@ ul { padding: 0; list-style: none; }
 .site-foot { padding: 28px 0 40px; border-top: 1px solid var(--rule); font-size: 14px; color: var(--ink-2); }
 .site-foot .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
 
+/* Hero additions */
+.hook { margin-top: 26px; font-size: clamp(20px, 1.8vw, 23px); line-height: 1.45; letter-spacing: -0.01em; font-weight: 550; max-width: 30em; }
+.hook + .lede { margin-top: 16px; }
+.ev-timer { position: absolute; left: 20px; right: 20px; top: -1px; height: 3px; border-radius: 0 0 3px 3px; background: var(--cite); transform-origin: left; transform: scaleX(0); opacity: 0; }
+.evidence.is-auto .ev-timer { opacity: 1; animation: evtimer 6s linear forwards; }
+@keyframes evtimer { to { transform: scaleX(1); } }
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--found) 50%, transparent); }
+  70% { box-shadow: 0 0 0 9px transparent; }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+.status::before, .now h3::before { animation: pulse 2.4s ease-out infinite; }
+
+/* Loop stage colors */
+:root {
+  --st-guard: #2E4BD6;
+  --st-plan: #6B46C1;
+  --st-retrieve: #0E7C86;
+  --st-draft: #B45309;
+  --st-verify: #0F7A55;
+  --st-publish: #18212F;
+  --warn: #B42318;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --st-guard: #93A6FF;
+    --st-plan: #BBA3F7;
+    --st-retrieve: #5CC8D0;
+    --st-draft: #F0B061;
+    --st-verify: #63D4A4;
+    --st-publish: #E7EBEF;
+    --warn: #F38B7E;
+  }
+}
+[data-st="guard"] { --c: var(--st-guard); }
+[data-st="plan"] { --c: var(--st-plan); }
+[data-st="retrieve"] { --c: var(--st-retrieve); }
+[data-st="draft"] { --c: var(--st-draft); }
+[data-st="verify"] { --c: var(--st-verify); }
+[data-st="publish"] { --c: var(--st-publish); }
+
+/* Agent loop */
+.loop { margin: 0 0 48px; }
+.loop-intro { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 32px; align-items: start; margin-bottom: 28px; }
+.loop-intro h3 { font-size: clamp(24px, 2.4vw, 30px); line-height: 1.15; letter-spacing: -0.02em; font-weight: 700; }
+.loop-intro p { font-size: 19px; max-width: 36em; }
+.loop-intro .loop-how { margin-top: 10px; font-size: 16px; color: var(--ink-2); }
+.loop-stage { background: var(--panel); border: 1px solid var(--rule); border-radius: 18px; padding: 30px 28px 24px; }
+.loop-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; }
+.loop-steps li { position: relative; }
+.loop-steps li + li::before { content: ""; position: absolute; left: -14px; top: 50%; width: 14px; height: 2px; background: var(--rule); transition: background-color 0.3s; }
+.loop-steps li.is-passed::before, .loop-steps li.is-active::before { background: var(--c); }
+.step {
+  font: inherit; color: inherit; text-align: left;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 4px;
+  width: 100%; height: 100%; padding: 14px 14px 16px;
+  border: 1.5px solid var(--rule); border-radius: 12px; background: var(--paper);
+  cursor: pointer;
+  transition: transform 0.25s ease, border-color 0.25s, background-color 0.25s, box-shadow 0.25s;
+}
+.step:hover { border-color: var(--c); }
+.step-n { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 700; color: var(--c); border: 1.5px solid var(--c); font-variant-numeric: tabular-nums; transition: background-color 0.25s, color 0.25s; }
+.step-name { margin-top: 6px; font-size: 18px; font-weight: 700; letter-spacing: -0.01em; }
+.step-line { font-size: 14px; line-height: 1.4; color: var(--ink-2); }
+.step-status { font-size: 13px; font-weight: 650; line-height: 1.3; color: var(--c); }
+.step-status:empty { display: none; }
+li.is-passed .step-n, li.is-active .step-n { background: var(--c); color: var(--panel); }
+li.is-active .step { border-color: var(--c); background: color-mix(in srgb, var(--c) 10%, var(--panel)); transform: translateY(-4px); box-shadow: 0 12px 24px -14px color-mix(in srgb, var(--c) 70%, transparent); }
+li.is-fail .step { border-color: var(--warn); }
+li.is-fail .step-status { color: var(--warn); }
+.loop-back {
+  position: relative;
+  margin: 12px 0 0 calc((100% - 70px) / 6 * 2.5 + 28px);
+  width: calc((100% - 70px) / 6 * 2 + 28px);
+  height: 28px;
+  border: 2px dashed var(--rule); border-top: 0; border-radius: 0 0 14px 14px;
+  transition: border-color 0.3s;
+}
+.loop-back::before { content: ""; position: absolute; left: -7px; top: -9px; border: 6px solid transparent; border-top: 0; border-bottom: 9px solid var(--rule); transition: border-color 0.3s; }
+.loop-back span { position: absolute; left: 50%; top: 100%; transform: translate(-50%, 6px); white-space: nowrap; font-size: 14px; color: var(--ink-2); transition: color 0.3s; }
+.loop-back.is-on { border-color: var(--warn); }
+.loop-back.is-on::before { border-bottom-color: var(--warn); }
+.loop-back.is-on span { color: var(--warn); font-weight: 600; }
+.budget { margin-top: 50px; display: flex; align-items: center; gap: 16px; font-size: 14px; color: var(--ink-2); }
+.budget-track { flex: 1; height: 8px; border-radius: 999px; background: color-mix(in srgb, var(--ink) 9%, transparent); overflow: hidden; }
+.budget-fill { display: block; height: 100%; width: calc(var(--b, 0) * 100%); background: linear-gradient(90deg, var(--st-guard), var(--st-retrieve), var(--st-verify)); border-radius: inherit; transition: width 0.6s ease; }
+.budget-val { min-width: 4ch; text-align: right; font-weight: 650; color: var(--ink); font-variant-numeric: tabular-nums; }
+.loop-detail { margin-top: 20px; padding: 18px 20px; border-radius: 12px; border-left: 4px solid var(--c); background: color-mix(in srgb, var(--c) 8%, var(--panel)); transition: background-color 0.3s, border-color 0.3s; }
+.ld-title { font-size: 18px; font-weight: 700; letter-spacing: -0.01em; }
+.ld-title [data-ld="n"] { color: var(--c); }
+.ld-body { margin-top: 6px; font-size: 16.5px; max-width: 62em; }
+.ld-where { margin-top: 10px; font-size: 15px; color: var(--ink-2); }
+.ld-where a { color: var(--ink); font-weight: 600; }
+.loop-controls { margin-top: 16px; display: flex; justify-content: flex-end; }
+.loop-toggle { font: inherit; font-size: 14px; font-weight: 600; padding: 7px 16px; border-radius: 999px; border: 1.5px solid var(--rule); background: transparent; color: var(--ink); cursor: pointer; }
+.loop-toggle:hover { border-color: var(--ink); }
+
+/* Loop chips on projects */
+.stages { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.stages li { font-size: 13px; font-weight: 650; padding: 3px 9px; border-radius: 6px; color: var(--c); background: color-mix(in srgb, var(--c) 11%, transparent); }
+
+/* Impact numbers */
+.impact { margin-top: 16px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; max-width: 40em; }
+.impact div { padding: 14px 16px; border-radius: 12px; background: var(--panel); border: 1px solid var(--rule); }
+.impact b { display: block; font-size: 32px; line-height: 1; letter-spacing: -0.03em; font-weight: 750; color: var(--found); font-variant-numeric: tabular-nums; }
+.impact span { display: block; margin-top: 8px; font-size: 14px; line-height: 1.35; color: var(--ink-2); }
+
+@media (prefers-reduced-motion: reduce) {
+  .status::before, .now h3::before { animation: none; }
+  .step, .budget-fill, .loop-back, .loop-steps li::before { transition: none; }
+  li.is-active .step { transform: none; }
+  .evidence.is-auto .ev-timer { animation: none; opacity: 0; }
+}
+
 /* Responsive */
 @media (max-width: 900px) {
   .hero .wrap { display: flex; flex-direction: column; gap: 0; }
   .hero-main { display: contents; }
   .hero h1 { order: 1; }
-  .lede { order: 2; }
-  .evidence { order: 3; position: static; margin-top: 28px; }
-  .status { order: 4; }
-  .actions { order: 5; }
-  .section-head, .projects > li, .more, .roles > li, .now, .mentor { grid-template-columns: 1fr; gap: 14px; }
+  .hook { order: 2; }
+  .lede { order: 3; }
+  .evidence { order: 4; position: relative; top: auto; margin-top: 28px; }
+  .status { order: 5; }
+  .actions { order: 6; }
+  .section-head, .projects > li, .more, .roles > li, .now, .mentor, .loop-intro { grid-template-columns: 1fr; gap: 14px; }
   .skills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .loop-stage { padding: 20px 16px; }
+  .loop-steps { grid-template-columns: 1fr; gap: 10px; }
+  .loop-steps li + li::before { left: 27px; top: -10px; width: 2px; height: 10px; }
+  .step { display: grid; grid-template-columns: 26px 1fr; column-gap: 12px; row-gap: 2px; align-items: center; padding: 12px 14px; }
+  .step-name { margin-top: 0; }
+  .step-line, .step-status { grid-column: 2; }
+  li.is-active .step { transform: translateX(4px); }
+  .loop-back { margin: 12px 0 0; width: 100%; height: auto; padding: 10px 14px; border: 2px dashed var(--rule); border-radius: 12px; }
+  .loop-back::before { display: none; }
+  .loop-back span { position: static; transform: none; white-space: normal; }
+  .budget { margin-top: 18px; flex-wrap: wrap; gap: 8px 12px; }
+  .budget-label { flex: 1; }
+  .budget-track { flex-basis: 100%; order: 3; }
+  .impact { gap: 8px; }
+  .impact div { padding: 12px; }
+  .impact b { font-size: 26px; }
+  .impact span { font-size: 13px; }
 }
 @media (max-width: 620px) {
   body { font-size: 17px; }
@@ -312,13 +446,14 @@ ul { padding: 0; list-style: none; }
     <div class="wrap">
       <div class="hero-main">
         <h1 id="hero-title">I build AI agents that show their work.</h1>
+        <p class="hook">Hi, I'm Bala. Every AI demo looks great until someone asks, “Where did that come from?” My systems can tell you.</p>
         <p class="lede">
-          I'm Bala, a senior AI engineer in Bangalore.
-          <span class="claim" data-claim="1">Eight years in data, four-plus building GenAI systems for enterprise clients.</span><span class="nw"><button class="cite" type="button" data-src="1" aria-pressed="false" aria-controls="evidence" aria-label="Source 1">1</button></span>
-          I design <span class="claim" data-claim="2">multi-agent workflows in LangGraph</span><span class="nw">,<button class="cite" type="button" data-src="2" aria-pressed="false" aria-controls="evidence" aria-label="Source 2">2</button></span>
+          Senior AI engineer in Bangalore with
+          <span class="claim" data-claim="1">eight years in data, four-plus of them in GenAI</span><span class="nw">.<button class="cite" type="button" data-src="1" aria-pressed="false" aria-controls="evidence" aria-label="Source 1">1</button></span>
+          I build <span class="claim" data-claim="2">multi-agent workflows in LangGraph</span><span class="nw">,<button class="cite" type="button" data-src="2" aria-pressed="false" aria-controls="evidence" aria-label="Source 2">2</button></span>
           <span class="claim" data-claim="3">retrieval that answers only from the source</span><span class="nw">,<button class="cite" type="button" data-src="3" aria-pressed="false" aria-controls="evidence" aria-label="Source 3">3</button></span>
-          and <span class="claim" data-claim="4">the checks that stop an agent from publishing what it can't back up</span><span class="nw">.<button class="cite" type="button" data-src="4" aria-pressed="false" aria-controls="evidence" aria-label="Source 4">4</button></span>
-          In production, <span class="claim" data-claim="5">multi-model routing I designed cut inference costs by 60%</span><span class="nw">.<button class="cite" type="button" data-src="5" aria-pressed="false" aria-controls="evidence" aria-label="Source 5">5</button></span>
+          and <span class="claim" data-claim="4">checks that block anything an agent can't back up</span><span class="nw">.<button class="cite" type="button" data-src="4" aria-pressed="false" aria-controls="evidence" aria-label="Source 4">4</button></span>
+          <span class="claim" data-claim="5">My multi-model routing cut inference costs by 60%</span><span class="nw">.<button class="cite" type="button" data-src="5" aria-pressed="false" aria-controls="evidence" aria-label="Source 5">5</button></span>
         </p>
         <p class="status">Open to Senior AI Engineer and Forward Deployed Engineer roles, hands-on and individual contributor.</p>
         <div class="actions">
@@ -329,6 +464,7 @@ ul { padding: 0; list-style: none; }
       </div>
 
       <aside class="evidence" id="evidence" aria-live="polite" aria-label="Source for the selected citation">
+        <span class="ev-timer" aria-hidden="true"></span>
         <div class="ev-head">
           <span>Source <span class="ev-num" data-ev="num">1</span> of 5</span>
           <span data-ev="kind">GitHub profile</span>
@@ -340,7 +476,7 @@ ul { padding: 0; list-style: none; }
           <span data-ev="note">Exact quote from the profile README</span>
         </p>
         <p class="ev-link"><a data-ev="link" href="https://github.com/mlbala" target="_blank" rel="noopener">Open the source</a></p>
-        <p class="ev-hint">Select a numbered citation to see where each claim comes from.</p>
+        <p class="ev-hint">Sources rotate on their own. Select a numbered citation to pick one.</p>
       </aside>
     </div>
   </section>
@@ -349,7 +485,7 @@ ul { padding: 0; list-style: none; }
     <div class="wrap">
       <div class="section-head">
         <h2 id="experience-title">Experience</h2>
-        <p>Client systems are described without client names or confidential detail.</p>
+        <p>From data pipelines to multi-agent platforms in production. Client work is described without names or confidential detail.</p>
       </div>
       <ol class="roles" style="list-style:none;padding:0;margin:0">
         <li>
@@ -357,11 +493,16 @@ ul { padding: 0; list-style: none; }
           <div>
             <h3 class="org">Tredence</h3>
             <p class="role">Senior Data Scientist, Generative AI</p>
+            <div class="impact">
+              <div><b data-count="60" data-suffix="%">60%</b><span>lower inference cost from multi-model routing</span></div>
+              <div><b data-count="80" data-suffix="%">80%</b><span>less manual report preparation</span></div>
+              <div><b data-count="22">22</b><span>LLM processors running in parallel</span></div>
+            </div>
             <ul class="role-points">
               <li>Moved an enterprise investigation platform from Semantic Kernel to stateful LangGraph agents, running 22 LLM processors in parallel for high-volume workloads.</li>
-              <li>Designed multi-model routing across Azure OpenAI, Qwen and Amazon Nova Pro with per-request token tracking, <span class="metric">cutting inference costs by 60%</span>.</li>
+              <li>Designed multi-model routing across Azure OpenAI, Qwen and Amazon Nova Pro with per-request token tracking, cutting inference costs by 60%.</li>
               <li>Used Python asyncio for concurrent storage and database I/O, so cases run in parallel instead of waiting on each other.</li>
-              <li>Automated report generation with dynamic DOCX templates and tuned prompts, <span class="metric">cutting manual report preparation by 80%</span>.</li>
+              <li>Automated report generation with dynamic DOCX templates and tuned prompts, cutting manual report preparation by 80%.</li>
               <li>Built a four-agent market-intelligence system with Quick and Deep search modes and section-level refinement from user feedback.</li>
             </ul>
           </div>
@@ -417,6 +558,40 @@ ul { padding: 0; list-style: none; }
         <p>Open-source agent and RAG systems I've designed and built. Most of them check their own answers against the sources before you see them.</p>
       </div>
 
+      <div class="loop" id="loop">
+        <div class="loop-intro">
+          <h3>The loop behind my agents</h3>
+          <div>
+            <p>Ask a language model a question and it will always give you an answer. The hard part is knowing when to trust it. So most of what I build runs the same loop: screen the input, plan the work, gather evidence, draft, and check every claim against its source before anyone reads it.</p>
+            <p class="loop-how">Watch a run below, or select a step to see where I've built it.</p>
+          </div>
+        </div>
+        <div class="loop-stage">
+          <ol class="loop-steps" aria-label="The six steps of the agent loop">
+            <li data-st="guard"><button class="step" type="button" aria-controls="loop-detail"><span class="step-n">1</span><span class="step-name">Guard</span><span class="step-line">Screen what comes in</span></button></li>
+            <li data-st="plan"><button class="step" type="button" aria-controls="loop-detail"><span class="step-n">2</span><span class="step-name">Plan</span><span class="step-line">Split the question into tasks</span></button></li>
+            <li data-st="retrieve"><button class="step" type="button" aria-controls="loop-detail"><span class="step-n">3</span><span class="step-name">Retrieve</span><span class="step-line">Gather evidence, least access</span></button></li>
+            <li data-st="draft"><button class="step" type="button" aria-controls="loop-detail"><span class="step-n">4</span><span class="step-name">Draft</span><span class="step-line">Cite sources, cheapest model</span></button></li>
+            <li data-st="verify"><button class="step" type="button" aria-controls="loop-detail"><span class="step-n">5</span><span class="step-name">Verify</span><span class="step-line">Check each claim</span><span class="step-status" aria-hidden="true"></span></button></li>
+            <li data-st="publish"><button class="step" type="button" aria-controls="loop-detail"><span class="step-n">6</span><span class="step-name">Publish</span><span class="step-line">Ship it, log it</span></button></li>
+          </ol>
+          <div class="loop-back"><span>Claim not supported? Verify sends it back to Retrieve.</span></div>
+          <div class="budget">
+            <span class="budget-label">Shared budget for tool calls, tokens and time</span>
+            <span class="budget-track" aria-hidden="true"><span class="budget-fill"></span></span>
+            <span class="budget-val">0%</span>
+          </div>
+          <div class="loop-detail" id="loop-detail" data-st="guard" aria-live="polite">
+            <p class="ld-title"><span data-ld="n">1. Guard.</span> <span data-ld="head">Screen what comes in.</span></p>
+            <p class="ld-body" data-ld="body">Input guardrails check each request before any agent acts on it: prompt-injection screens, scope checks and role-based tool permissions. The same idea applies on the way out.</p>
+            <p class="ld-where">Where I've built it: <span data-ld="where"><a href="#p-deepdive">DeepDive</a>, <a href="#p-research-hive">Research Hive</a>, <a href="https://github.com/mlbala/ai-guardrails-lab" target="_blank" rel="noopener">AI Guardrails Lab</a></span></p>
+          </div>
+          <div class="loop-controls">
+            <button class="loop-toggle" type="button" aria-pressed="false">Pause</button>
+          </div>
+        </div>
+      </div>
+
       <div class="now">
         <div>
           <h3>Currently building</h3>
@@ -430,10 +605,11 @@ ul { padding: 0; list-style: none; }
       </div>
 
       <ul class="projects">
-        <li>
+        <li id="p-arie">
           <div>
             <h3 class="proj-name">ARIE</h3>
             <p class="proj-kind">Research assistant for academic papers</p>
+            <ul class="stages" aria-label="Loop steps it covers"><li data-st="retrieve">Retrieve</li><li data-st="draft">Draft</li><li data-st="verify">Verify</li></ul>
             <a class="proj-link" href="https://github.com/mlbala/arie" target="_blank" rel="noopener">View code on GitHub</a>
           </div>
           <div>
@@ -446,10 +622,11 @@ ul { padding: 0; list-style: none; }
             <p class="proj-stack">Built with Python, React, Docker and a local entailment model; LLM and vector store are configurable.</p>
           </div>
         </li>
-        <li>
+        <li id="p-research-hive">
           <div>
             <h3 class="proj-name">Research Hive</h3>
             <p class="proj-kind">Hierarchical multi-agent research platform</p>
+            <ul class="stages" aria-label="Loop steps it covers"><li data-st="plan">Plan</li><li data-st="retrieve">Retrieve</li><li data-st="verify">Verify</li><li data-st="publish">Publish</li></ul>
             <a class="proj-link" href="https://github.com/mlbala/hierarchical-research-agents" target="_blank" rel="noopener">View code on GitHub</a>
           </div>
           <div>
@@ -462,10 +639,11 @@ ul { padding: 0; list-style: none; }
             <p class="proj-stack">Built with LangGraph, OpenAI or Anthropic models, Tavily, PostgreSQL and ReportLab.</p>
           </div>
         </li>
-        <li>
+        <li id="p-cold-chain">
           <div>
             <h3 class="proj-name">Cold Chain Control Tower</h3>
             <p class="proj-kind">AI copilot for temperature-controlled freight</p>
+            <ul class="stages" aria-label="Loop steps it covers"><li data-st="guard">Guard</li><li data-st="retrieve">Retrieve</li><li data-st="draft">Draft</li><li data-st="publish">Publish</li></ul>
             <a class="proj-link" href="https://github.com/mlbala/cold-chain-ai-copilot" target="_blank" rel="noopener">View code on GitHub</a>
           </div>
           <div>
@@ -478,10 +656,11 @@ ul { padding: 0; list-style: none; }
             <p class="proj-stack">Built with LangGraph, DeepSeek, PostgreSQL on Aiven, Pinecone, Open-Meteo and React 19, running in Docker on AWS EC2.</p>
           </div>
         </li>
-        <li>
+        <li id="p-deepdive">
           <div>
             <h3 class="proj-name">DeepDive</h3>
             <p class="proj-kind">Self-verifying research agents, built for the Agent Arena 2026 hackathon</p>
+            <ul class="stages" aria-label="Loop steps it covers"><li data-st="guard">Guard</li><li data-st="plan">Plan</li><li data-st="retrieve">Retrieve</li><li data-st="verify">Verify</li><li data-st="publish">Publish</li></ul>
             <a class="proj-link" href="https://github.com/mlbala/deepdive-agent-arena-2026" target="_blank" rel="noopener">View code on GitHub</a>
           </div>
           <div>
@@ -494,10 +673,11 @@ ul { padding: 0; list-style: none; }
             <p class="proj-stack">Built with LangGraph, the OpenAI SDK and Mesh API.</p>
           </div>
         </li>
-        <li>
+        <li id="p-aipm">
           <div>
             <h3 class="proj-name">aipm</h3>
             <p class="proj-kind">AI product manager for the terminal, in pre-alpha</p>
+            <ul class="stages" aria-label="Loop steps it covers"><li data-st="plan">Plan</li><li data-st="verify">Verify</li></ul>
             <a class="proj-link" href="https://github.com/mlbala/aipm" target="_blank" rel="noopener">View code on GitHub</a>
           </div>
           <div>
@@ -510,10 +690,11 @@ ul { padding: 0; list-style: none; }
             <p class="proj-stack">Built with Python and uv; works with Anthropic and other model providers.</p>
           </div>
         </li>
-        <li>
+        <li id="p-archai">
           <div>
             <h3 class="proj-name">ArchAI</h3>
             <p class="proj-kind">AI solutions architect for the terminal</p>
+            <ul class="stages" aria-label="Loop steps it covers"><li data-st="plan">Plan</li><li data-st="verify">Verify</li></ul>
             <a class="proj-link" href="https://github.com/mlbala/archai" target="_blank" rel="noopener">View code on GitHub</a>
           </div>
           <div>
@@ -719,10 +900,191 @@ ul { padding: 0; list-style: none; }
     }
   }
 
+  // Rotate through the sources until the visitor picks one.
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var hero = document.getElementById("top");
+  var current = 1, rotating = !reduce, held = false, visible = true, timer = null;
+
+  function stopTimer() { clearTimeout(timer); panel.classList.remove("is-auto"); }
+  function schedule() {
+    stopTimer();
+    if (!rotating || held || !visible) return;
+    void panel.offsetWidth;
+    panel.classList.add("is-auto");
+    timer = setTimeout(function () {
+      current = current % 5 + 1;
+      show(String(current), false);
+      schedule();
+    }, 6000);
+  }
+
   cites.forEach(function (c) {
-    c.addEventListener("click", function () { show(c.dataset.src, true); });
+    c.addEventListener("click", function () {
+      rotating = false;
+      stopTimer();
+      current = +c.dataset.src;
+      show(c.dataset.src, true);
+    });
   });
+  if (hero) {
+    panel.addEventListener("mouseenter", function () { held = true; stopTimer(); });
+    panel.addEventListener("mouseleave", function () { held = false; schedule(); });
+    hero.addEventListener("focusin", function () { held = true; stopTimer(); });
+    hero.addEventListener("focusout", function () { held = false; schedule(); });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        visible = entries[0].isIntersecting;
+        if (visible) schedule(); else stopTimer();
+      }, { threshold: 0.3 }).observe(hero);
+    }
+  }
   show("1", false);
+  schedule();
+})();
+
+(function () {
+  // The agent loop: an animated run, or step-by-step when the visitor takes over.
+  var root = document.getElementById("loop");
+  if (!root) return;
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var A = function (label, href) { return { label: label, href: href }; };
+  var deep = A("DeepDive", "#p-deepdive"), hive = A("Research Hive", "#p-research-hive"),
+      arie = A("ARIE", "#p-arie"), cold = A("Cold Chain Control Tower", "#p-cold-chain"),
+      arch = A("ArchAI", "#p-archai"), aipm = A("aipm", "#p-aipm"),
+      lab = A("AI Guardrails Lab", "https://github.com/mlbala/ai-guardrails-lab");
+  var info = {
+    guard: { n: 1, name: "Guard", head: "Screen what comes in.",
+      body: "Input guardrails check each request before any agent acts on it: prompt-injection screens, scope checks and role-based tool permissions. The same idea applies on the way out.",
+      where: [deep, hive, lab] },
+    plan: { n: 2, name: "Plan", head: "Break the question into work.",
+      body: "A planner or director agent splits the question into tasks and hands them to specialist agents. Loops are bounded, so a confused agent can't run forever.",
+      where: [hive, deep, arch] },
+    retrieve: { n: 3, name: "Retrieve", head: "Gather evidence with the narrowest access that works.",
+      body: "Hybrid keyword and vector search, live SQL through a read-only database role, web search with SSRF-safe fetching. Each tool gets only the access its job needs.",
+      where: [arie, cold, hive] },
+    draft: { n: 4, name: "Draft", head: "Write with citations, on the cheapest model that can.",
+      body: "A fast model drafts and routes. A stronger model is called only for the hard steps, like SQL repair or synthesis across sources. In client work, this kind of routing cut inference costs by 60%.",
+      where: [cold, hive, arie] },
+    verify: { n: 5, name: "Verify", head: "Check every claim against its source.",
+      body: "The draft is split into atomic claims. Each must match a verbatim span in its cited source, and an entailment check confirms the quote really supports it. Anything unsupported goes back for better evidence.",
+      where: [deep, arie, hive, aipm] },
+    publish: { n: 6, name: "Publish", head: "Ship only what survived, and log everything.",
+      body: "Only verified claims reach the reader. Every model call, tool call and verdict lands in an append-only audit log, so any answer can be traced after the fact.",
+      where: [deep, cold] }
+  };
+  var seq = [["guard"], ["plan"], ["retrieve"], ["draft"], ["verify", "fail"], ["retrieve", "loop"], ["draft"], ["verify", "pass"], ["publish"]];
+  var spend = [0.06, 0.14, 0.3, 0.42, 0.5, 0.64, 0.74, 0.82, 0.86];
+
+  var items = {};
+  root.querySelectorAll(".loop-steps li").forEach(function (li) { items[li.dataset.st] = li; });
+  var status = items.verify.querySelector(".step-status");
+  var back = root.querySelector(".loop-back");
+  var budget = root.querySelector(".budget");
+  var budgetVal = root.querySelector(".budget-val");
+  var detail = root.querySelector(".loop-detail");
+  var toggle = root.querySelector(".loop-toggle");
+  var ld = function (k) { return detail.querySelector('[data-ld="' + k + '"]'); };
+
+  var i = -1, timer = null, playing = !reduce, inView = false;
+
+  function setBudget(b) { budget.style.setProperty("--b", b); budgetVal.textContent = Math.round(b * 100) + "%"; }
+  function describe(st) {
+    var d = info[st];
+    detail.dataset.st = st;
+    ld("n").textContent = d.n + ". " + d.name + ".";
+    ld("head").textContent = d.head;
+    ld("body").textContent = d.body;
+    var w = ld("where");
+    w.textContent = "";
+    d.where.forEach(function (p, k) {
+      if (k) w.appendChild(document.createTextNode(", "));
+      var a = document.createElement("a");
+      a.href = p.href;
+      a.textContent = p.label;
+      if (p.href.charAt(0) !== "#") { a.target = "_blank"; a.rel = "noopener"; }
+      w.appendChild(a);
+    });
+  }
+  function reset() {
+    Object.keys(items).forEach(function (k) { items[k].classList.remove("is-active", "is-passed", "is-fail"); });
+    back.classList.remove("is-on");
+    status.textContent = "";
+    setBudget(0);
+  }
+  function apply(k) {
+    var st = seq[k][0], flag = seq[k][1];
+    Object.keys(items).forEach(function (key) { items[key].classList.remove("is-active"); });
+    for (var j = 0; j < k; j++) items[seq[j][0]].classList.add("is-passed");
+    items[st].classList.add("is-active");
+    if (st === "verify") {
+      items.verify.classList.toggle("is-fail", flag === "fail");
+      status.textContent = flag === "fail" ? "1 claim unsupported" : "All claims verified";
+    }
+    back.classList.toggle("is-on", flag === "fail" || flag === "loop");
+    setBudget(spend[k]);
+    describe(st);
+  }
+  function run() {
+    clearTimeout(timer);
+    if (!playing || !inView) return;
+    if (i >= seq.length - 1) {
+      timer = setTimeout(function () { reset(); i = -1; run(); }, 2600);
+      return;
+    }
+    i++;
+    apply(i);
+    timer = setTimeout(run, seq[i][1] === "fail" ? 2200 : 1600);
+  }
+  function setPlaying(on) {
+    playing = on;
+    toggle.textContent = on ? "Pause" : "Play the loop";
+    toggle.setAttribute("aria-pressed", on ? "false" : "true");
+    if (on) { reset(); i = -1; run(); } else { clearTimeout(timer); }
+  }
+
+  root.querySelectorAll(".step").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var st = b.parentNode.dataset.st;
+      setPlaying(false);
+      reset();
+      items[st].classList.add("is-active");
+      describe(st);
+    });
+  });
+  toggle.addEventListener("click", function () { setPlaying(!playing); });
+
+  if ("IntersectionObserver" in window && !reduce) {
+    new IntersectionObserver(function (entries) {
+      inView = entries[0].isIntersecting;
+      if (inView) run(); else clearTimeout(timer);
+    }, { threshold: 0.35 }).observe(root.querySelector(".loop-stage"));
+  } else {
+    playing = false;
+  }
+  if (!playing) {
+    toggle.textContent = "Play the loop";
+    items.guard.classList.add("is-active");
+  }
+})();
+
+(function () {
+  // Count the impact numbers up when they scroll into view.
+  var els = document.querySelectorAll("[data-count]");
+  if (!els.length || !("IntersectionObserver" in window)) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      var el = e.target, to = +el.dataset.count, suffix = el.dataset.suffix || "", t0 = performance.now();
+      (function frame(now) {
+        var p = Math.min(1, (now - t0) / 1200);
+        el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))) + suffix;
+        if (p < 1) requestAnimationFrame(frame);
+      })(t0);
+    });
+  }, { threshold: 0.6 });
+  els.forEach(function (el) { io.observe(el); });
 })();
 </script>
 </body>
