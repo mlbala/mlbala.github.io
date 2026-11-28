@@ -1,0 +1,732 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Balakrishnan Ayyasamy, Senior AI Engineer</title>
+<meta name="description" content="Senior AI engineer in Bangalore building multi-agent systems, grounded RAG, and the guardrails and evals that keep them honest in production.">
+<link rel="canonical" href="https://mlbala.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mlbala.github.io/">
+<meta property="og:title" content="Balakrishnan Ayyasamy, Senior AI Engineer">
+<meta property="og:description" content="I build AI agents that show their work: multi-agent systems, grounded RAG, guardrails and evals.">
+<meta property="og:image" content="https://mlbala.github.io/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F6F7F4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121820" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Balakrishnan Ayyasamy",
+  "alternateName": "Bala",
+  "jobTitle": "Senior AI Engineer",
+  "address": {"@type": "PostalAddress", "addressLocality": "Bengaluru", "addressCountry": "IN"},
+  "url": "https://mlbala.github.io/",
+  "sameAs": ["https://www.linkedin.com/in/aibala/", "https://github.com/mlbala", "https://topmate.io/aibala"],
+  "knowsAbout": ["Agentic AI", "Multi-agent systems", "Retrieval-augmented generation", "LangGraph", "LLM guardrails", "LLM evaluation"]
+}
+</script>
+<style>
+@font-face {
+  font-family: "Schibsted Grotesk";
+  src: url("assets/fonts/schibsted-grotesk-latin-wght-normal.woff2") format("woff2");
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Newsreader";
+  src: url("assets/fonts/newsreader-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Newsreader";
+  src: url("assets/fonts/newsreader-latin-400-italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  --paper: #F6F7F4;
+  --panel: #FFFFFF;
+  --ink: #18212F;
+  --ink-2: #535E6D;
+  --rule: #D8DCD4;
+  --cite: #2E4BD6;
+  --cite-ink: #FFFFFF;
+  --found: #0F7A55;
+  --found-bg: #D3EEDC;
+  --sans: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --wrap: 1160px;
+  --gutter: clamp(20px, 4vw, 40px);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #121820;
+    --panel: #19212C;
+    --ink: #E7EBEF;
+    --ink-2: #9AA6B3;
+    --rule: #2B3541;
+    --cite: #93A6FF;
+    --cite-ink: #121820;
+    --found: #63D4A4;
+    --found-bg: rgba(99, 212, 164, 0.2);
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 18px;
+  line-height: 1.55;
+  font-feature-settings: "ss01" 1;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+a:hover { color: var(--cite); }
+:focus-visible { outline: 2px solid var(--cite); outline-offset: 3px; border-radius: 4px; }
+h1, h2, h3, p, ul, dl, dd { margin: 0; }
+ul { padding: 0; list-style: none; }
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter); }
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: 16px; top: 16px; background: var(--panel); padding: 8px 12px; z-index: 10; }
+
+/* Header */
+.site-head { padding: 26px 0; }
+.site-head .wrap { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+.wordmark { font-weight: 700; font-size: 18px; letter-spacing: -0.01em; text-decoration: none; }
+.site-nav ul { display: flex; gap: 28px; flex-wrap: wrap; }
+.site-nav a { text-decoration: none; color: var(--ink-2); font-size: 16px; }
+.site-nav a:hover { color: var(--ink); }
+
+/* Hero */
+.hero { padding: clamp(32px, 5.5vw, 72px) 0 clamp(64px, 9vw, 112px); }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 6vw, 80px); align-items: start; }
+.hero h1 {
+  font-size: clamp(44px, 5.8vw, 76px);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  font-weight: 750;
+  max-width: 13ch;
+}
+.lede { margin-top: 30px; font-size: clamp(19px, 1.7vw, 22px); line-height: 1.6; max-width: 34em; }
+.nw { white-space: nowrap; }
+.claim { transition: background-color 0.3s ease; border-radius: 3px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.claim.is-active { background: var(--found-bg); }
+.cite {
+  font: inherit;
+  font-size: 0.62em;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  vertical-align: 0.62em;
+  margin: 0 0 0 2px;
+  padding: 3px 5px 3px;
+  border: 1px solid var(--cite);
+  border-radius: 5px;
+  background: transparent;
+  color: var(--cite);
+  cursor: pointer;
+}
+.cite:hover { background: color-mix(in srgb, var(--cite) 12%, transparent); }
+.cite[aria-pressed="true"] { background: var(--cite); color: var(--cite-ink); }
+.status { margin-top: 32px; display: flex; gap: 10px; align-items: baseline; color: var(--ink-2); font-size: 16px; max-width: 34em; }
+.status::before { content: ""; flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--found); transform: translateY(-1px); }
+.actions { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 12px 20px; border-radius: 999px;
+  border: 1.5px solid var(--ink);
+  font-size: 16px; font-weight: 600; text-decoration: none;
+}
+.btn:hover { color: var(--paper); background: var(--ink); }
+.btn-solid { background: var(--ink); color: var(--paper); }
+.btn-solid:hover { background: var(--cite); border-color: var(--cite); color: var(--cite-ink); }
+
+/* Evidence panel */
+.evidence {
+  position: sticky; top: 24px;
+  margin-top: 12px;
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-radius: 16px;
+  padding: 28px 28px 24px;
+}
+.ev-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; font-size: 15px; color: var(--ink-2); }
+.ev-num { color: var(--cite); font-weight: 650; font-variant-numeric: tabular-nums; }
+.ev-source { margin-top: 6px; font-size: 18px; font-weight: 650; letter-spacing: -0.01em; }
+.ev-quote {
+  margin: 20px 0 0;
+  font-family: var(--serif);
+  font-size: clamp(21px, 1.9vw, 25px);
+  line-height: 1.45;
+}
+.ev-quote mark {
+  color: inherit;
+  background-image: linear-gradient(var(--found-bg), var(--found-bg));
+  background-color: transparent;
+  background-repeat: no-repeat;
+  background-size: 0% 100%;
+  box-decoration-break: clone; -webkit-box-decoration-break: clone;
+  padding: 0 2px;
+}
+.ev-quote.is-in mark { background-size: 100% 100%; transition: background-size 0.9s cubic-bezier(.3,.7,.2,1); }
+.ev-check { margin-top: 18px; display: flex; gap: 8px; align-items: center; font-size: 15px; color: var(--found); font-weight: 550; }
+.ev-check svg { flex: none; }
+.ev-link { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--rule); font-size: 16px; }
+.ev-link a { font-weight: 600; }
+.ev-hint { margin-top: 14px; font-size: 14px; color: var(--ink-2); }
+@media (prefers-reduced-motion: reduce) {
+  .ev-quote.is-in mark { transition: none; }
+  .nw { white-space: nowrap; }
+.claim { transition: none; }
+}
+
+/* Sections */
+.section { padding: clamp(64px, 9vw, 112px) 0 0; }
+.section-head { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 32px; align-items: baseline; margin-bottom: 40px; }
+.section h2 { font-size: clamp(32px, 3.6vw, 44px); line-height: 1.08; letter-spacing: -0.025em; font-weight: 700; }
+.section-head p { color: var(--ink-2); max-width: 36em; }
+
+/* Projects */
+.projects > li { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 32px; padding: 36px 0; border-top: 1px solid var(--rule); }
+.projects > li:last-child { border-bottom: 1px solid var(--rule); }
+.proj-name { font-size: clamp(24px, 2.4vw, 30px); line-height: 1.15; letter-spacing: -0.02em; font-weight: 700; }
+.proj-kind { margin-top: 8px; color: var(--ink-2); font-size: 16px; max-width: 18em; }
+.proj-link { display: inline-block; margin-top: 16px; font-size: 16px; font-weight: 600; }
+.proj-summary { font-size: 19px; max-width: 36em; }
+.proj-points { margin-top: 16px; max-width: 38em; }
+.proj-points li { position: relative; padding-left: 22px; margin-top: 8px; font-size: 16.5px; line-height: 1.55; color: var(--ink); }
+.proj-points li::before { content: ""; position: absolute; left: 2px; top: 0.62em; width: 8px; height: 8px; border: 1.5px solid var(--found); border-radius: 2px; }
+.proj-stack { margin-top: 16px; font-size: 15px; color: var(--ink-2); }
+
+.more { margin-top: 56px; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 32px; }
+.more h3 { font-size: 22px; letter-spacing: -0.015em; font-weight: 700; }
+.more-intro { margin-top: 8px; color: var(--ink-2); font-size: 16px; }
+.more dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 40px; }
+.more dt { font-weight: 650; font-size: 17px; }
+.more dd { margin-top: 4px; font-size: 16px; color: var(--ink-2); line-height: 1.5; }
+.more-all { margin-top: 28px; font-size: 16px; font-weight: 600; }
+
+/* Experience */
+.roles > li { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 32px; padding: 32px 0; border-top: 1px solid var(--rule); }
+.roles > li:last-child { border-bottom: 1px solid var(--rule); }
+.when { font-variant-numeric: tabular-nums; font-size: 16px; color: var(--ink-2); }
+.when strong { display: block; color: var(--ink); font-weight: 600; font-size: 17px; }
+.org { font-size: 24px; letter-spacing: -0.02em; font-weight: 700; line-height: 1.2; }
+.role { margin-top: 2px; color: var(--ink-2); font-size: 17px; }
+.role-points { margin-top: 14px; max-width: 40em; }
+.role-points li { position: relative; padding-left: 22px; margin-top: 8px; font-size: 16.5px; }
+.role-points li::before { content: ""; position: absolute; left: 3px; top: 0.72em; width: 7px; height: 1.5px; background: var(--ink-2); }
+.metric { font-weight: 650; }
+
+/* Skills */
+.skills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 40px; }
+.skills h3 { font-size: 18px; font-weight: 650; letter-spacing: -0.01em; padding-top: 14px; border-top: 2px solid var(--ink); }
+.skills p { margin-top: 10px; font-size: 16px; color: var(--ink-2); line-height: 1.6; }
+.now { margin-top: 48px; padding: 24px 28px; border: 1px solid var(--rule); border-radius: 16px; background: var(--panel); display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 32px; }
+.now h3 { font-size: 18px; font-weight: 650; }
+.now p { font-size: 17px; }
+
+/* Mentorship */
+.mentor { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 32px; }
+.mentor p { font-size: 19px; max-width: 34em; }
+.mentor ul { margin-top: 18px; }
+.mentor li { position: relative; padding-left: 22px; margin-top: 8px; font-size: 17px; }
+.mentor li::before { content: ""; position: absolute; left: 3px; top: 0.72em; width: 7px; height: 1.5px; background: var(--ink-2); }
+.mentor .actions { margin-top: 28px; }
+.mentor .support { margin-top: 18px; font-size: 16px; color: var(--ink-2); }
+
+/* Contact */
+.contact { padding: clamp(72px, 10vw, 128px) 0 48px; }
+.contact h2 { font-size: clamp(40px, 6vw, 72px); line-height: 1; letter-spacing: -0.035em; font-weight: 750; }
+.contact p { margin-top: 20px; color: var(--ink-2); max-width: 32em; }
+.mail { display: inline-block; margin-top: 28px; font-size: clamp(22px, 3vw, 34px); font-weight: 650; letter-spacing: -0.02em; word-break: break-word; }
+.contact .links { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
+.site-foot { padding: 28px 0 40px; border-top: 1px solid var(--rule); font-size: 14px; color: var(--ink-2); }
+.site-foot .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+/* Responsive */
+@media (max-width: 900px) {
+  .hero .wrap { display: flex; flex-direction: column; gap: 0; }
+  .hero-main { display: contents; }
+  .hero h1 { order: 1; }
+  .lede { order: 2; }
+  .evidence { order: 3; position: static; margin-top: 28px; }
+  .status { order: 4; }
+  .actions { order: 5; }
+  .section-head, .projects > li, .more, .roles > li, .now, .mentor { grid-template-columns: 1fr; gap: 14px; }
+  .skills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 620px) {
+  body { font-size: 17px; }
+  .site-nav { width: 100%; margin: 0 calc(var(--gutter) * -1); padding: 0 var(--gutter); overflow-x: auto; scrollbar-width: none; }
+  .site-nav ul { gap: 20px; flex-wrap: nowrap; white-space: nowrap; }
+  .site-nav a { font-size: 15px; }
+  .more dl, .skills { grid-template-columns: 1fr; }
+  .nav-opt { display: none; }
+  .evidence { padding: 22px 20px 20px; }
+  .projects > li { padding: 28px 0; }
+}
+@media print {
+  .evidence, .site-nav, .actions { display: none; }
+  body { background: #fff; color: #000; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="wordmark" href="#top">Balakrishnan Ayyasamy</a>
+    <nav class="site-nav" aria-label="Sections">
+      <ul>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li class="nav-opt"><a href="#skills">Skills</a></li>
+        <li><a href="#mentoring">Mentoring</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div class="hero-main">
+        <h1 id="hero-title">I build AI agents that show their work.</h1>
+        <p class="lede">
+          I'm Bala, a senior AI engineer in Bangalore.
+          <span class="claim" data-claim="1">Eight years in data, four-plus building GenAI systems for enterprise clients.</span><span class="nw"><button class="cite" type="button" data-src="1" aria-pressed="false" aria-controls="evidence" aria-label="Source 1">1</button></span>
+          I design <span class="claim" data-claim="2">multi-agent workflows in LangGraph</span><span class="nw">,<button class="cite" type="button" data-src="2" aria-pressed="false" aria-controls="evidence" aria-label="Source 2">2</button></span>
+          <span class="claim" data-claim="3">retrieval that answers only from the source</span><span class="nw">,<button class="cite" type="button" data-src="3" aria-pressed="false" aria-controls="evidence" aria-label="Source 3">3</button></span>
+          and <span class="claim" data-claim="4">the checks that stop an agent from publishing what it can't back up</span><span class="nw">.<button class="cite" type="button" data-src="4" aria-pressed="false" aria-controls="evidence" aria-label="Source 4">4</button></span>
+          In production, <span class="claim" data-claim="5">multi-model routing I designed cut inference costs by 60%</span><span class="nw">.<button class="cite" type="button" data-src="5" aria-pressed="false" aria-controls="evidence" aria-label="Source 5">5</button></span>
+        </p>
+        <p class="status">Open to Senior AI Engineer and Forward Deployed Engineer roles, hands-on and individual contributor.</p>
+        <div class="actions">
+          <a class="btn btn-solid" href="#contact" data-mail>Email me</a>
+          <a class="btn" href="https://www.linkedin.com/in/aibala/" rel="me noopener" target="_blank">LinkedIn</a>
+          <a class="btn" href="https://github.com/mlbala" rel="me noopener" target="_blank">GitHub</a>
+        </div>
+      </div>
+
+      <aside class="evidence" id="evidence" aria-live="polite" aria-label="Source for the selected citation">
+        <div class="ev-head">
+          <span>Source <span class="ev-num" data-ev="num">1</span> of 5</span>
+          <span data-ev="kind">GitHub profile</span>
+        </div>
+        <p class="ev-source" data-ev="title">mlbala on GitHub</p>
+        <blockquote class="ev-quote is-in" data-ev="quote"><mark>8 years in the data domain, 4+ of them building GenAI systems for real clients.</mark></blockquote>
+        <p class="ev-check">
+          <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.2 9.3l2.4 2.4 5-5.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span data-ev="note">Exact quote from the profile README</span>
+        </p>
+        <p class="ev-link"><a data-ev="link" href="https://github.com/mlbala" target="_blank" rel="noopener">Open the source</a></p>
+        <p class="ev-hint">Select a numbered citation to see where each claim comes from.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section" id="projects" aria-labelledby="projects-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="projects-title">Projects</h2>
+        <p>Open-source agent and RAG systems I've designed and built. Most of them check their own answers against the sources before you see them.</p>
+      </div>
+
+      <ul class="projects">
+        <li>
+          <div>
+            <h3 class="proj-name">ARIE</h3>
+            <p class="proj-kind">Research assistant for academic papers</p>
+            <a class="proj-link" href="https://github.com/mlbala/arie" target="_blank" rel="noopener">View code on GitHub</a>
+          </div>
+          <div>
+            <p class="proj-summary">Syncs papers from arXiv and Google DeepMind and answers questions about one paper at a time. Every statement carries an exact quote and page citation, and is checked before you see it.</p>
+            <ul class="proj-points">
+              <li>Three-tier claim check: exact quote match, normalized match, then a local NLI model confirms the quote supports the claim.</li>
+              <li>A microkernel core of about 5,000 lines. The LLM, embedder, vector store, parser and paper sources are swappable plugins.</li>
+              <li>Hybrid keyword and vector search fused with reciprocal rank fusion, with hard caps on tool calls, tokens and time per question.</li>
+            </ul>
+            <p class="proj-stack">Built with Python, React, Docker and a local entailment model; LLM and vector store are configurable.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3 class="proj-name">Research Hive</h3>
+            <p class="proj-kind">Hierarchical multi-agent research platform</p>
+            <a class="proj-link" href="https://github.com/mlbala/hierarchical-research-agents" target="_blank" rel="noopener">View code on GitHub</a>
+          </div>
+          <div>
+            <p class="proj-summary">Ask a question and a team of seven agents plans the research, gathers real web sources, reviews the evidence and writes a report in which every key claim cites a numbered source.</p>
+            <ul class="proj-points">
+              <li>A research director and two team leads coordinate researchers and writers in an explicit LangGraph workflow with bounded loops.</li>
+              <li>Excerpts are verified against the stored source text; citations are validated and renumbered in code.</li>
+              <li>SSRF-safe page retrieval, role-based tool permissions, shared budgets and deadlines, and live progress over server-sent events.</li>
+            </ul>
+            <p class="proj-stack">Built with LangGraph, OpenAI or Anthropic models, Tavily, PostgreSQL and ReportLab.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3 class="proj-name">Cold Chain Control Tower</h3>
+            <p class="proj-kind">AI copilot for temperature-controlled freight</p>
+            <a class="proj-link" href="https://github.com/mlbala/cold-chain-ai-copilot" target="_blank" rel="noopener">View code on GitHub</a>
+          </div>
+          <div>
+            <p class="proj-summary">Replaces static BI dashboards. Dispatchers ask questions in plain language and get answers built from live fleet telemetry, live weather and the company's SOP library.</p>
+            <ul class="proj-points">
+              <li>A LangGraph agent sends most steps to a fast model and escalates to a reasoning model only for SQL repair or multi-source synthesis.</li>
+              <li>The agent's database role can read one margin-free view, and a live penetration test in the app proves it.</li>
+              <li>Every recommendation cites its SOP section, and every model and tool call lands in an append-only audit log.</li>
+            </ul>
+            <p class="proj-stack">Built with LangGraph, DeepSeek, PostgreSQL on Aiven, Pinecone, Open-Meteo and React 19, running in Docker on AWS EC2.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3 class="proj-name">DeepDive</h3>
+            <p class="proj-kind">Self-verifying research agents, built for the Agent Arena 2026 hackathon</p>
+            <a class="proj-link" href="https://github.com/mlbala/deepdive-agent-arena-2026" target="_blank" rel="noopener">View code on GitHub</a>
+          </div>
+          <div>
+            <p class="proj-summary">A research system that won't publish a sentence it can't trace to a verbatim span in a real source.</p>
+            <ul class="proj-points">
+              <li>Six specialised agents run in a LangGraph cycle between input and output guardrail nodes.</li>
+              <li>Drafts are split into atomic claims, each checked against the exact text of its cited source. Failures loop back for better evidence.</li>
+              <li>Every claim, verdict, quote and LLM call goes to an append-only audit store and streams to an observability dashboard.</li>
+            </ul>
+            <p class="proj-stack">Built with LangGraph, the OpenAI SDK and Mesh API.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3 class="proj-name">aipm</h3>
+            <p class="proj-kind">AI product manager for the terminal, in pre-alpha</p>
+            <a class="proj-link" href="https://github.com/mlbala/aipm" target="_blank" rel="noopener">View code on GitHub</a>
+          </div>
+          <div>
+            <p class="proj-summary">Interviews you for requirements, designs the architecture, splits the work into tasks and writes prompts and AGENTS.md files for Claude Code, Codex, Copilot and Gemini CLI.</p>
+            <ul class="proj-points">
+              <li>Verifies every task with tests and security gates before it counts as done.</li>
+              <li>Dispatches Claude Code, Codex CLI and Gemini CLI to build tasks, then merges the results.</li>
+              <li>Releases ship as attested wheels, checked by SHA-256 and GitHub attestation at install.</li>
+            </ul>
+            <p class="proj-stack">Built with Python and uv; works with Anthropic and other model providers.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3 class="proj-name">ArchAI</h3>
+            <p class="proj-kind">AI solutions architect for the terminal</p>
+            <a class="proj-link" href="https://github.com/mlbala/archai" target="_blank" rel="noopener">View code on GitHub</a>
+          </div>
+          <div>
+            <p class="proj-summary">Describe an application and a team of specialist architect agents designs it: services, APIs, model routing, budgets, retrieval, identity, guardrails, security, observability, evaluation and cost.</p>
+            <ul class="proj-points">
+              <li>Asks for what's missing, and leaves out parts that don't fit the application.</li>
+              <li>Every accepted design is an immutable revision, delivered as high-level, low-level and master design documents.</li>
+              <li>Works with OpenAI, Anthropic, Gemini or DeepSeek, with an optional second provider as design verifier.</li>
+            </ul>
+            <p class="proj-stack">Built with Python 3.12 and multi-provider LLM support.</p>
+          </div>
+        </li>
+      </ul>
+
+      <div class="more">
+        <div>
+          <h3>More on GitHub</h3>
+          <p class="more-intro">Smaller builds, hackathon entries and hands-on labs.</p>
+        </div>
+        <div>
+          <dl>
+            <div>
+              <dt><a href="https://github.com/aiengineer-labs/finpilot-financial-intelligence-system" target="_blank" rel="noopener">FinPilot</a></dt>
+              <dd>Agent Arena 2026 entry. Reads a statement and gives cash-flow advice where code owns every number and an independent verifier checks each recommendation.</dd>
+            </div>
+            <div>
+              <dt><a href="https://github.com/mlbala/agentic-refund-automation-hitl" target="_blank" rel="noopener">Refund Automation Agent</a></dt>
+              <dd>LangGraph ReAct agent with human-in-the-loop approval for large refunds. Business rules are enforced in code, and state survives restarts in PostgreSQL.</dd>
+            </div>
+            <div>
+              <dt><a href="https://github.com/mlbala/learnlens-ai" target="_blank" rel="noopener">LearnLens AI</a></dt>
+              <dd>Evidence-grounded learning companion for transcript content: playlist notes, layered summaries and cited Q&amp;A, on Next.js, FastAPI, Neon and Qdrant.</dd>
+            </div>
+            <div>
+              <dt><a href="https://github.com/mlbala/simple-react-agent" target="_blank" rel="noopener">simple-react-agent</a></dt>
+              <dd>A small, readable ReAct chatbot that chooses between its own knowledge, Tavily web search and a calculator.</dd>
+            </div>
+            <div>
+              <dt><a href="https://github.com/mlbala/ai-guardrails-lab" target="_blank" rel="noopener">AI Guardrails Lab</a></dt>
+              <dd>Hands-on guardrails, LLM gateways, evals, red teaming and observability for LLM apps and agents.</dd>
+            </div>
+            <div>
+              <dt><a href="https://github.com/mlbala/Rag-doc-analysis-portal" target="_blank" rel="noopener">RAG document portal</a></dt>
+              <dd>Document analysis, comparison and chat on RAG pipelines, deployed on AWS.</dd>
+            </div>
+          </dl>
+          <p class="more-all"><a href="https://github.com/mlbala?tab=repositories" target="_blank" rel="noopener">See all repositories</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="experience" aria-labelledby="experience-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="experience-title">Experience</h2>
+        <p>Client systems are described without client names or confidential detail.</p>
+      </div>
+      <ol class="roles" style="list-style:none;padding:0;margin:0">
+        <li>
+          <p class="when"><strong>May 2025 – Aug 2026</strong>Bengaluru</p>
+          <div>
+            <h3 class="org">Tredence</h3>
+            <p class="role">Senior Data Scientist, Generative AI</p>
+            <ul class="role-points">
+              <li>Moved an enterprise investigation platform from Semantic Kernel to stateful LangGraph agents, running 22 LLM processors in parallel for high-volume workloads.</li>
+              <li>Designed multi-model routing across Azure OpenAI, Qwen and Amazon Nova Pro with per-request token tracking, <span class="metric">cutting inference costs by 60%</span>.</li>
+              <li>Used Python asyncio for concurrent storage and database I/O, so cases run in parallel instead of waiting on each other.</li>
+              <li>Automated report generation with dynamic DOCX templates and tuned prompts, <span class="metric">cutting manual report preparation by 80%</span>.</li>
+              <li>Built a four-agent market-intelligence system with Quick and Deep search modes and section-level refinement from user feedback.</li>
+            </ul>
+          </div>
+        </li>
+        <li>
+          <p class="when"><strong>Aug 2023 – Apr 2025</strong>Bengaluru</p>
+          <div>
+            <h3 class="org">Tech Mahindra</h3>
+            <p class="role">Senior Support Engineer, GenAI and ML Engineering</p>
+            <ul class="role-points">
+              <li>Built a dual-model RAG system on Gemini and Azure OpenAI GPT-4 with dynamic model switching and a dedicated FAISS index per model.</li>
+              <li>Built a three-agent RAG service for query understanding, retrieval and synthesis on ChromaDB and Azure OpenAI, exposed through FastAPI.</li>
+              <li>Tuned prompts, chunk overlap and similarity thresholds across FAISS and ChromaDB to improve retrieval precision and reduce hallucinations.</li>
+            </ul>
+          </div>
+        </li>
+        <li>
+          <p class="when"><strong>Jun 2021 – Jul 2023</strong>Career break</p>
+          <div>
+            <h3 class="org">Independent GenAI R&amp;D</h3>
+            <ul class="role-points">
+              <li>Full-time, hands-on work with large language models, vector databases, LangChain and modern Python AI architecture.</li>
+            </ul>
+          </div>
+        </li>
+        <li>
+          <p class="when"><strong>May 2016 – May 2021</strong>Bengaluru</p>
+          <div>
+            <h3 class="org">Capgemini</h3>
+            <p class="role">Associate Consultant</p>
+            <ul class="role-points">
+              <li>Built a real-time sentiment prediction system that alerts the CRM team to negative feedback.</li>
+              <li>Built a quantile-based log analysis pipeline with Pandas, NumPy and scikit-learn.</li>
+              <li>Engineered enterprise data-warehouse pipelines and validation workflows.</li>
+            </ul>
+          </div>
+        </li>
+        <li>
+          <p class="when"><strong>2011 – 2015</strong>Education</p>
+          <div>
+            <h3 class="org">B.E., Computer Science and Engineering</h3>
+            <p class="role">Jayam College of Engineering and Technology, Anna University</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="skills" aria-labelledby="skills-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="skills-title">Skills</h2>
+        <p>The tools I reach for when an agent has to work outside a demo.</p>
+      </div>
+      <div class="skills">
+        <div>
+          <h3>Agents and orchestration</h3>
+          <p>LangGraph, LangChain, Semantic Kernel, ReAct, multi-agent and deep-agent patterns, human-in-the-loop, tool calling, MCP</p>
+        </div>
+        <div>
+          <h3>RAG and retrieval</h3>
+          <p>Agentic RAG, chunking and embedding strategy, hybrid search, reranking, Pinecone, Qdrant, FAISS, ChromaDB, Azure AI Search</p>
+        </div>
+        <div>
+          <h3>Models and cost</h3>
+          <p>OpenAI, Azure OpenAI, Claude, Gemini, Qwen, Amazon Nova Pro, Groq, multi-model routing, token budgets, prompt and context engineering</p>
+        </div>
+        <div>
+          <h3>Evals and guardrails</h3>
+          <p>LLM-as-judge, groundedness checks, input and output guardrails, prompt-injection defences, LLM gateways, tracing and observability</p>
+        </div>
+        <div>
+          <h3>Backend and cloud</h3>
+          <p>Python with asyncio and threading, FastAPI, REST APIs, PostgreSQL, Azure Cosmos DB, MongoDB, Docker, Azure, AWS</p>
+        </div>
+        <div>
+          <h3>Machine learning</h3>
+          <p>scikit-learn, TensorFlow, Pandas, NumPy, PyMuPDF, classification and regression</p>
+        </div>
+      </div>
+      <div class="now">
+        <h3>Learning now</h3>
+        <p>Harness and loop engineering for agents that finish the job, guardrails and AI governance, and taking AI systems from prototype to production as a forward-deployed engineer.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="mentoring" aria-labelledby="mentoring-title">
+    <div class="wrap mentor">
+      <h2 id="mentoring-title">1:1 mentoring</h2>
+      <div>
+        <p>I help data professionals move into AI and LLM engineering. Sessions are booked through Topmate.</p>
+        <ul>
+          <li>Career guidance: RAG, agentic AI, agent design patterns and a roadmap that fits where you are now.</li>
+          <li>Technical interview prep: a mock interview and a résumé review in one hour.</li>
+        </ul>
+        <div class="actions">
+          <a class="btn btn-solid" href="https://topmate.io/aibala" target="_blank" rel="noopener">Book a session on Topmate</a>
+        </div>
+        <p class="support">After you book, you'll get a direct email address for follow-up questions.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <h2 id="contact-title">Let's talk.</h2>
+      <p>For roles, collaborations or questions about my projects, email is quickest. I reply to LinkedIn messages too.</p>
+      <a class="mail" href="#contact" data-mail data-mail-text>balakrishnan.aiml [at] gmail [dot] com</a>
+      <div class="links">
+        <a class="btn" href="https://www.linkedin.com/in/aibala/" rel="me noopener" target="_blank">LinkedIn</a>
+        <a class="btn" href="https://github.com/mlbala" rel="me noopener" target="_blank">GitHub</a>
+        <a class="btn" href="https://topmate.io/aibala" rel="me noopener" target="_blank">Topmate</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>© 2026 Balakrishnan Ayyasamy, Bengaluru</span>
+    <span>Set in Schibsted Grotesk and Newsreader</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // The address is assembled in the browser so it never appears whole in the HTML.
+  var addr = ["balakrishnan.aiml", "gmail.com"].join("@");
+  document.querySelectorAll("[data-mail]").forEach(function (a) {
+    a.href = "mailto:" + addr;
+    if (a.hasAttribute("data-mail-text")) a.textContent = addr;
+  });
+})();
+(function () {
+  var sources = {
+    "1": {
+      kind: "GitHub profile",
+      title: "mlbala on GitHub",
+      quote: "8 years in the data domain, 4+ of them building GenAI systems for real clients.",
+      note: "Exact quote from the profile README",
+      href: "https://github.com/mlbala",
+      ext: true
+    },
+    "2": {
+      kind: "Project README",
+      title: "Research Hive",
+      quote: "A small team of AI agents plans the research, gathers real sources from the web, reviews the evidence and writes a readable report in which every key claim cites a numbered source.",
+      note: "Exact quote from the project README",
+      href: "https://github.com/mlbala/hierarchical-research-agents",
+      ext: true
+    },
+    "3": {
+      kind: "Project README",
+      title: "ARIE",
+      quote: "Every statement in an answer carries an exact quote and page citation from that paper, and is checked before you see it.",
+      note: "Exact quote from the project README",
+      href: "https://github.com/mlbala/arie",
+      ext: true
+    },
+    "4": {
+      kind: "Project README",
+      title: "DeepDive",
+      quote: "DeepDive is a research system that won't publish a sentence it can't trace to a verbatim span in a real source.",
+      note: "Exact quote from the project README",
+      href: "https://github.com/mlbala/deepdive-agent-arena-2026",
+      ext: true
+    },
+    "5": {
+      kind: "Experience",
+      title: "Tredence, Senior Data Scientist",
+      quote: "Designed multi-model routing across Azure OpenAI, Qwen and Amazon Nova Pro with per-request token tracking, cutting inference costs by 60%.",
+      note: "From the Experience section below",
+      href: "#experience",
+      ext: false
+    }
+  };
+
+  var panel = document.getElementById("evidence");
+  if (!panel) return;
+  var el = function (k) { return panel.querySelector('[data-ev="' + k + '"]'); };
+  var cites = document.querySelectorAll(".cite");
+  var claims = document.querySelectorAll(".claim");
+  var narrow = window.matchMedia("(max-width: 900px)");
+
+  function show(id, fromUser) {
+    var s = sources[id];
+    if (!s) return;
+    el("num").textContent = id;
+    el("kind").textContent = s.kind;
+    el("title").textContent = s.title;
+    el("note").textContent = s.note;
+    var link = el("link");
+    link.href = s.href;
+    link.textContent = s.ext ? "Open the source" : "Go to Experience";
+    if (s.ext) { link.target = "_blank"; link.rel = "noopener"; }
+    else { link.removeAttribute("target"); link.removeAttribute("rel"); }
+
+    var q = el("quote");
+    q.classList.remove("is-in");
+    q.innerHTML = "";
+    var m = document.createElement("mark");
+    m.textContent = s.quote;
+    q.appendChild(m);
+    void q.offsetWidth;
+    q.classList.add("is-in");
+
+    cites.forEach(function (c) { c.setAttribute("aria-pressed", c.dataset.src === id ? "true" : "false"); });
+    claims.forEach(function (c) { c.classList.toggle("is-active", c.dataset.claim === id); });
+
+    if (fromUser && narrow.matches) {
+      var r = panel.getBoundingClientRect();
+      if (r.top > window.innerHeight - 120 || r.bottom < 0) {
+        panel.scrollIntoView({ block: "nearest", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      }
+    }
+  }
+
+  cites.forEach(function (c) {
+    c.addEventListener("click", function () { show(c.dataset.src, true); });
+  });
+  show("1", false);
+})();
+</script>
+</body>
+</html>
