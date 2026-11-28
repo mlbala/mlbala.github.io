@@ -237,9 +237,12 @@ ul { padding: 0; list-style: none; }
 .skills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 40px; }
 .skills h3 { font-size: 18px; font-weight: 650; letter-spacing: -0.01em; padding-top: 14px; border-top: 2px solid var(--ink); }
 .skills p { margin-top: 10px; font-size: 16px; color: var(--ink-2); line-height: 1.6; }
-.now { margin-top: 48px; padding: 24px 28px; border: 1px solid var(--rule); border-radius: 16px; background: var(--panel); display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 32px; }
-.now h3 { font-size: 18px; font-weight: 650; }
-.now p { font-size: 17px; }
+.now { margin: 0 0 28px; padding: 28px; border: 1px solid var(--rule); border-radius: 16px; background: var(--panel); display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 32px; }
+.now h3 { font-size: 16px; font-weight: 600; color: var(--found); display: flex; align-items: center; gap: 8px; }
+.now h3::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--found); }
+.now .now-name { margin-top: 6px; font-size: clamp(24px, 2.4vw, 30px); line-height: 1.15; letter-spacing: -0.02em; font-weight: 700; }
+.now p { font-size: 18px; max-width: 36em; }
+.now .proj-stack { font-size: 15px; }
 
 /* Mentorship */
 .mentor { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 32px; }
@@ -347,6 +350,18 @@ ul { padding: 0; list-style: none; }
       <div class="section-head">
         <h2 id="projects-title">Projects</h2>
         <p>Open-source agent and RAG systems I've designed and built. Most of them check their own answers against the sources before you see them.</p>
+      </div>
+
+      <div class="now">
+        <div>
+          <h3>Currently building</h3>
+          <p class="now-name">LearnLens AI</p>
+        </div>
+        <div>
+          <p>An evidence-grounded learning companion for YouTube and transcript content. It turns a playlist into notes and layered summaries, and answers questions with citations back to the source.</p>
+          <p class="proj-stack">Built with Next.js, FastAPI, Celery, Neon Postgres and Qdrant Cloud.</p>
+          <a class="proj-link" href="https://github.com/mlbala/learnlens-ai" target="_blank" rel="noopener">Follow the build on GitHub</a>
+        </div>
       </div>
 
       <ul class="projects">
@@ -464,10 +479,6 @@ ul { padding: 0; list-style: none; }
               <dd>LangGraph ReAct agent with human-in-the-loop approval for large refunds. Business rules are enforced in code, and state survives restarts in PostgreSQL.</dd>
             </div>
             <div>
-              <dt><a href="https://github.com/mlbala/learnlens-ai" target="_blank" rel="noopener">LearnLens AI</a></dt>
-              <dd>Evidence-grounded learning companion for transcript content: playlist notes, layered summaries and cited Q&amp;A, on Next.js, FastAPI, Neon and Qdrant.</dd>
-            </div>
-            <div>
               <dt><a href="https://github.com/mlbala/simple-react-agent" target="_blank" rel="noopener">simple-react-agent</a></dt>
               <dd>A small, readable ReAct chatbot that chooses between its own knowledge, Tavily web search and a calculator.</dd>
             </div>
@@ -582,10 +593,6 @@ ul { padding: 0; list-style: none; }
           <h3>Machine learning</h3>
           <p>scikit-learn, TensorFlow, Pandas, NumPy, PyMuPDF, classification and regression</p>
         </div>
-      </div>
-      <div class="now">
-        <h3>Learning now</h3>
-        <p>Harness and loop engineering for agents that finish the job, guardrails and AI governance, and taking AI systems from prototype to production as a forward-deployed engineer.</p>
       </div>
     </div>
   </section>
