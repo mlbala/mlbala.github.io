@@ -510,14 +510,14 @@ li.is-fail .step-status { color: var(--warn); }
         <h1 id="hero-title">I build AI agents that show their work.</h1>
         <p class="hook">Hi, I'm Bala. Every AI demo looks great until someone asks, “Where did that come from?” My systems can tell you.</p>
         <p class="lede">
-          Senior AI engineer in Bangalore with
-          <span class="claim" data-claim="1">eight years in data, four-plus of them in GenAI</span><span class="nw">.<button class="cite" type="button" data-src="1" aria-pressed="false" aria-controls="evidence" aria-label="Source 1">1</button></span>
+          Senior AI Engineer in Bangalore with
+          <span class="claim" data-claim="1">8+ years in data and software, 4+ of them in GenAI</span><span class="nw">.<button class="cite" type="button" data-src="1" aria-pressed="false" aria-controls="evidence" aria-label="Source 1">1</button></span>
           I build <span class="claim" data-claim="2">multi-agent workflows in LangGraph</span><span class="nw">,<button class="cite" type="button" data-src="2" aria-pressed="false" aria-controls="evidence" aria-label="Source 2">2</button></span>
           <span class="claim" data-claim="3">retrieval that answers only from the source</span><span class="nw">,<button class="cite" type="button" data-src="3" aria-pressed="false" aria-controls="evidence" aria-label="Source 3">3</button></span>
-          and <span class="claim" data-claim="4">checks that block anything an agent can't back up</span><span class="nw">.<button class="cite" type="button" data-src="4" aria-pressed="false" aria-controls="evidence" aria-label="Source 4">4</button></span>
+          and <span class="claim" data-claim="4">guardrails that block anything an agent can't back up</span><span class="nw">.<button class="cite" type="button" data-src="4" aria-pressed="false" aria-controls="evidence" aria-label="Source 4">4</button></span>
           <span class="claim" data-claim="5">My multi-model routing cut inference costs by 60%</span><span class="nw">.<button class="cite" type="button" data-src="5" aria-pressed="false" aria-controls="evidence" aria-label="Source 5">5</button></span>
         </p>
-        <p class="status">Open to Senior AI Engineer and Forward Deployed Engineer roles, hands-on and individual contributor.</p>
+        <p class="status">Open to hands-on IC roles: Senior AI Engineer and Forward Deployed Engineer.</p>
         <div class="actions">
           <a class="btn btn-solid" href="https://www.linkedin.com/in/aibala/" rel="me noopener" target="_blank">Connect on LinkedIn</a>
           <a class="btn" href="https://topmate.io/aibala" rel="me noopener" target="_blank">Book a 1:1 on Topmate</a>
@@ -561,11 +561,12 @@ li.is-fail .step-status { color: var(--warn); }
               <div><b data-count="22">22</b><span>LLM processors running in parallel</span></div>
             </div>
             <ul class="role-points">
-              <li>Moved an enterprise investigation platform from Semantic Kernel to stateful LangGraph agents, running 22 LLM processors in parallel for high-volume workloads.</li>
-              <li>Designed multi-model routing across Azure OpenAI, Qwen and Amazon Nova Pro with per-request token tracking, cutting inference costs by 60%.</li>
-              <li>Used Python asyncio for concurrent storage and database I/O, so cases run in parallel instead of waiting on each other.</li>
-              <li>Automated report generation with dynamic DOCX templates and tuned prompts, cutting manual report preparation by 80%.</li>
-              <li>Built a four-agent Deep Search market-intelligence system with section-level refinement from user feedback.</li>
+              <li>Built an enterprise investigation platform from the ground up across three releases, evolving its agent layer from Semantic Kernel to production LangGraph orchestration with 22 LLM processors running in parallel.</li>
+              <li>Designed multi-model routing across Azure OpenAI GPT-4.1, Qwen and Amazon Nova Pro, with per-request token tracking in Azure Cosmos DB, reducing inference costs by 60%.</li>
+              <li>Automated compliance report generation with dynamic DOCX templates and refined prompts, reducing manual report preparation by 80%.</li>
+              <li>Implemented pre-LLM transaction screening and vectorized Pandas aggregation across 12+ transaction types, so agents review only relevant cases and every reported figure is computed in code, not by the model.</li>
+              <li>Engineered asynchronous processing with asyncio on AKS for Azure Blob Storage and Cosmos DB I/O, supporting both automated daily ingestion and on-demand runs from the UI.</li>
+              <li>Developed the Deep Search agents for a multi-agent market-intelligence platform on Semantic Kernel, with user-driven section-level refinement and Azure Cosmos DB for session history and job tracking.</li>
             </ul>
           </div>
         </li>
@@ -575,9 +576,10 @@ li.is-fail .step-status { color: var(--warn); }
             <h3 class="org">Tech Mahindra</h3>
             <p class="role">Senior Support Engineer, GenAI and ML Engineering</p>
             <ul class="role-points">
-              <li>Built a dual-model RAG system on Gemini and Azure OpenAI GPT-4 with dynamic model switching and a dedicated FAISS index per model.</li>
-              <li>Built a three-agent RAG service for query understanding, retrieval and synthesis on ChromaDB and Azure OpenAI, exposed through FastAPI.</li>
-              <li>Tuned prompts, chunk overlap and similarity thresholds across FAISS and ChromaDB to improve retrieval precision and reduce hallucinations.</li>
+              <li>Built an enterprise internal HR assistant on a five-stage agentic RAG pipeline (planner, retriever, reviewer, reranker and summarizer) using ChromaDB and Azure OpenAI GPT-4, served through FastAPI.</li>
+              <li>Added LLM-as-judge validation to systematically evaluate the HR assistant's answer quality.</li>
+              <li>Developed an enterprise dual-model RAG assistant on Gemini and Azure OpenAI GPT-4, with dynamic model switching and a dedicated FAISS index per model.</li>
+              <li>Tuned prompts, chunk overlap and similarity thresholds across FAISS and ChromaDB, improving retrieval precision and reducing hallucinations.</li>
             </ul>
           </div>
         </li>
@@ -596,9 +598,9 @@ li.is-fail .step-status { color: var(--warn); }
             <h3 class="org">Capgemini</h3>
             <p class="role">Associate Consultant</p>
             <ul class="role-points">
-              <li>Built a real-time sentiment prediction system that alerts the CRM team to negative feedback.</li>
-              <li>Built a quantile-based log analysis pipeline with Pandas, NumPy and scikit-learn.</li>
-              <li>Engineered enterprise data-warehouse pipelines and validation workflows.</li>
+              <li>Delivered a real-time sentiment prediction system that alerts the CRM team to negative customer feedback.</li>
+              <li>Built a quantile-based log anomaly detection pipeline with Pandas, NumPy and scikit-learn, engineering features from application logs to flag outliers automatically.</li>
+              <li>Engineered and tuned enterprise data-warehouse pipelines in Informatica PowerCenter (incremental loads, SCD Type 1/2, pushdown optimization), cutting nightly batch load times.</li>
             </ul>
           </div>
         </li>
@@ -914,7 +916,7 @@ li.is-fail .step-status { color: var(--warn); }
     "5": {
       kind: "Experience",
       title: "Tredence, Senior Data Scientist",
-      quote: "Designed multi-model routing across Azure OpenAI, Qwen and Amazon Nova Pro with per-request token tracking, cutting inference costs by 60%.",
+      quote: "Designed multi-model routing across Azure OpenAI GPT-4.1, Qwen and Amazon Nova Pro, with per-request token tracking in Azure Cosmos DB, reducing inference costs by 60%.",
       note: "From the Experience section below",
       href: "#experience",
       ext: false
