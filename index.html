@@ -14,6 +14,15 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#F6F7F4" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#121820" media="(prefers-color-scheme: dark)">
+<script>
+// Set the theme before the page paints, so a saved choice never flashes the other one.
+(function () {
+  var t;
+  try { t = localStorage.getItem("theme"); } catch (e) {}
+  if (t !== "light" && t !== "dark") t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  document.documentElement.setAttribute("data-theme", t);
+})();
+</script>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">
@@ -52,7 +61,12 @@
   font-display: swap;
 }
 
+/* Colors. Light is the default. Dark applies when data-theme="dark" (set by the
+   script in <head> from the visitor's saved choice or their system setting), or,
+   with JavaScript off, when the system is dark. Keep the two dark blocks in sync.
+   Print always uses the light colors. */
 :root {
+  color-scheme: light;
   --paper: #F6F7F4;
   --panel: #FFFFFF;
   --ink: #18212F;
@@ -62,13 +76,21 @@
   --cite-ink: #FFFFFF;
   --found: #0F7A55;
   --found-bg: #D3EEDC;
+  --st-guard: #2E4BD6;
+  --st-plan: #6B46C1;
+  --st-retrieve: #0E7C86;
+  --st-draft: #B45309;
+  --st-verify: #0F7A55;
+  --st-publish: #18212F;
+  --warn: #B42318;
   --sans: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
   --serif: "Newsreader", Georgia, "Times New Roman", serif;
   --wrap: 1160px;
   --gutter: clamp(20px, 4vw, 40px);
 }
-@media (prefers-color-scheme: dark) {
-  :root {
+@media screen {
+  :root[data-theme="dark"] {
+    color-scheme: dark;
     --paper: #121820;
     --panel: #19212C;
     --ink: #E7EBEF;
@@ -78,6 +100,34 @@
     --cite-ink: #121820;
     --found: #63D4A4;
     --found-bg: rgba(99, 212, 164, 0.2);
+    --st-guard: #93A6FF;
+    --st-plan: #BBA3F7;
+    --st-retrieve: #5CC8D0;
+    --st-draft: #F0B061;
+    --st-verify: #63D4A4;
+    --st-publish: #E7EBEF;
+    --warn: #F38B7E;
+  }
+}
+@media screen and (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --paper: #121820;
+    --panel: #19212C;
+    --ink: #E7EBEF;
+    --ink-2: #9AA6B3;
+    --rule: #2B3541;
+    --cite: #93A6FF;
+    --cite-ink: #121820;
+    --found: #63D4A4;
+    --found-bg: rgba(99, 212, 164, 0.2);
+    --st-guard: #93A6FF;
+    --st-plan: #BBA3F7;
+    --st-retrieve: #5CC8D0;
+    --st-draft: #F0B061;
+    --st-verify: #63D4A4;
+    --st-publish: #E7EBEF;
+    --warn: #F38B7E;
   }
 }
 
@@ -111,6 +161,22 @@ ul { padding: 0; list-style: none; }
 .site-nav ul { display: flex; gap: 28px; flex-wrap: wrap; }
 .site-nav a { text-decoration: none; color: var(--ink-2); font-size: 16px; }
 .site-nav a:hover { color: var(--ink); }
+.head-end { display: flex; align-items: center; gap: 24px; }
+.theme-toggle {
+  flex: none;
+  display: grid; place-items: center;
+  width: 40px; height: 40px; margin: -6px 0; padding: 0;
+  border: 1.5px solid var(--rule); border-radius: 50%;
+  background: transparent; color: var(--ink);
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+.theme-toggle:hover { border-color: var(--ink); }
+.theme-toggle[hidden] { display: none; }
+.theme-toggle svg { display: block; }
+.theme-toggle .icon-sun { display: none; }
+:root[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+:root[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
 
 /* Hero */
 .hero { padding: clamp(32px, 5.5vw, 72px) 0 clamp(64px, 9vw, 112px); }
@@ -274,27 +340,7 @@ ul { padding: 0; list-style: none; }
 }
 .status::before, .now h3::before { animation: pulse 2.4s ease-out infinite; }
 
-/* Loop stage colors */
-:root {
-  --st-guard: #2E4BD6;
-  --st-plan: #6B46C1;
-  --st-retrieve: #0E7C86;
-  --st-draft: #B45309;
-  --st-verify: #0F7A55;
-  --st-publish: #18212F;
-  --warn: #B42318;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --st-guard: #93A6FF;
-    --st-plan: #BBA3F7;
-    --st-retrieve: #5CC8D0;
-    --st-draft: #F0B061;
-    --st-verify: #63D4A4;
-    --st-publish: #E7EBEF;
-    --warn: #F38B7E;
-  }
-}
+/* Loop stage colors (values are with the other colors at the top) */
 [data-st="guard"] { --c: var(--st-guard); }
 [data-st="plan"] { --c: var(--st-plan); }
 [data-st="retrieve"] { --c: var(--st-retrieve); }
@@ -387,6 +433,16 @@ li.is-fail .step-status { color: var(--warn); }
   .actions { order: 6; }
   .section-head, .projects > li, .more, .roles > li, .now, .mentor, .loop-intro { grid-template-columns: 1fr; gap: 14px; }
   .skills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .site-head .wrap { column-gap: 20px; }
+  .site-nav ul { gap: 22px; }
+  .head-end { gap: 16px; }
+}
+@media (max-width: 750px) {
+  /* Name and theme toggle on the first row, sections on the second. */
+  .site-head .wrap { align-items: center; }
+  .head-end { display: contents; }
+  .theme-toggle { order: 1; }
+  .site-nav { order: 2; width: 100%; }
 }
 @media (max-width: 760px) {
   .loop-stage { padding: 20px 16px; }
@@ -418,7 +474,7 @@ li.is-fail .step-status { color: var(--warn); }
   .projects > li { padding: 28px 0; }
 }
 @media print {
-  .evidence, .site-nav, .actions { display: none; }
+  .evidence, .site-nav, .actions, .theme-toggle { display: none; }
   body { background: #fff; color: #000; }
 }
 </style>
@@ -429,15 +485,21 @@ li.is-fail .step-status { color: var(--warn); }
 <header class="site-head">
   <div class="wrap">
     <a class="wordmark" href="#top">Balakrishnan Ayyasamy</a>
-    <nav class="site-nav" aria-label="Sections">
-      <ul>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li class="nav-opt"><a href="#skills">Skills</a></li>
-        <li><a href="#mentoring">Mentoring</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </nav>
+    <div class="head-end">
+      <nav class="site-nav" aria-label="Sections">
+        <ul>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li class="nav-opt"><a href="#skills">Skills</a></li>
+          <li><a href="#mentoring">Mentoring</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <button class="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme" hidden>
+        <svg class="icon-moon" width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.9 12.1A7.2 7.2 0 1 1 7.9 3.1a6 6 0 0 0 9 9z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        <svg class="icon-sun" width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.6v2.2M10 16.2v2.2M1.6 10h2.2M16.2 10h2.2M4.06 4.06l1.56 1.56M14.38 14.38l1.56 1.56M4.06 15.94l1.56-1.56M14.38 5.62l1.56-1.56" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+    </div>
   </div>
 </header>
 
@@ -1084,6 +1146,43 @@ li.is-fail .step-status { color: var(--warn); }
     });
   }, { threshold: 0.6 });
   els.forEach(function (el) { io.observe(el); });
+})();
+
+(function () {
+  // Light/dark toggle. A choice made here is saved; until then the page follows the system setting.
+  var btn = document.querySelector(".theme-toggle");
+  if (!btn) return;
+  var root = document.documentElement;
+  var colors = { light: "#F6F7F4", dark: "#121820" };
+  var metas = document.querySelectorAll('meta[name="theme-color"]');
+  var system = window.matchMedia("(prefers-color-scheme: dark)");
+
+  function saved() {
+    try { var t = localStorage.getItem("theme"); return t === "light" || t === "dark" ? t : null; }
+    catch (e) { return null; }
+  }
+  function apply(t) {
+    root.setAttribute("data-theme", t);
+    metas.forEach(function (m) { m.setAttribute("content", colors[t]); });
+    var label = "Switch to " + (t === "dark" ? "light" : "dark") + " theme";
+    btn.setAttribute("aria-label", label);
+    btn.title = label;
+  }
+
+  apply(saved() || (system.matches ? "dark" : "light"));
+  btn.hidden = false;
+
+  btn.addEventListener("click", function () {
+    var t = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    try { localStorage.setItem("theme", t); } catch (e) {}
+    var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (document.startViewTransition && !still) document.startViewTransition(function () { apply(t); });
+    else apply(t);
+  });
+
+  function follow(e) { if (!saved()) apply(e.matches ? "dark" : "light"); }
+  if (system.addEventListener) system.addEventListener("change", follow);
+  else if (system.addListener) system.addListener(follow);
 })();
 </script>
 </body>

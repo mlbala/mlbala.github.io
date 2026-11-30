@@ -21,7 +21,8 @@ No build step and no dependencies. Edit `index.html`, commit, push, and GitHub P
 - **Hero citations:** the numbered buttons in the intro paragraph map to the `sources` object near the bottom of `index.html`. Each source has a title, an exact quote, a note and a link.
 - **Projects:** each featured project is one `<li>` inside `<ul class="projects">`. Smaller ones live in the "More on GitHub" list below it.
 - **Experience:** one `<li>` per role inside `<ol class="roles">`.
-- **Colors:** CSS variables at the top of the `<style>` block; the dark theme follows the visitor's system setting.
+- **Colors:** CSS variables at the top of the `<style>` block. There's one light palette and one dark palette; the dark one appears twice (for the toggle and for visitors with JavaScript off), so keep those two blocks in sync.
+- **Light/dark toggle:** the round button in the header. Visitors start on their system setting; once they click, the choice is saved in `localStorage` under `theme` and applied before the page paints, so there's no flash of the wrong theme.
 
 ## Run locally
 
