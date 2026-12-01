@@ -650,7 +650,7 @@ li.is-fail .step-status { color: var(--warn); }
           <div class="loop-detail" id="loop-detail" data-st="guard" aria-live="polite">
             <p class="ld-title"><span data-ld="n">1. Guard.</span> <span data-ld="head">Screen what comes in.</span></p>
             <p class="ld-body" data-ld="body">Input guardrails check each request before any agent acts on it: prompt-injection screens, scope checks and role-based tool permissions. The same idea applies on the way out.</p>
-            <p class="ld-where">Where I've built it: <span data-ld="where"><a href="#p-deepdive">DeepDive</a>, <a href="#p-research-hive">Research Hive</a>, <a href="https://github.com/mlbala/ai-guardrails-lab" target="_blank" rel="noopener">AI Guardrails Lab</a></span></p>
+            <p class="ld-where">Where I've built it: <span data-ld="where"><a href="#p-deepdive">DeepDive</a>, <a href="#p-refund">Refund Automation Agent</a>, <a href="#p-research-hive">Research Hive</a>, <a href="https://github.com/mlbala/ai-guardrails-lab" target="_blank" rel="noopener">AI Guardrails Lab</a></span></p>
           </div>
           <div class="loop-controls">
             <button class="loop-toggle" type="button" aria-pressed="false">Pause</button>
@@ -739,21 +739,38 @@ li.is-fail .step-status { color: var(--warn); }
             <p class="proj-stack">Built with LangGraph, the OpenAI SDK and Mesh API.</p>
           </div>
         </li>
-        <li id="p-aipm">
+        <li id="p-finpilot">
           <div>
-            <h3 class="proj-name">aipm</h3>
-            <p class="proj-kind">AI product manager for the terminal, in pre-alpha</p>
-            <ul class="stages" aria-label="Loop steps it covers"><li data-st="plan">Plan</li><li data-st="verify">Verify</li></ul>
-            <a class="proj-link" href="https://github.com/mlbala/aipm" target="_blank" rel="noopener">View code on GitHub</a>
+            <h3 class="proj-name">FinPilot</h3>
+            <p class="proj-kind">Statement analysis and cash-flow advice, built for the Agent Arena 2026 hackathon</p>
+            <ul class="stages" aria-label="Loop steps it covers"><li data-st="guard">Guard</li><li data-st="draft">Draft</li><li data-st="verify">Verify</li><li data-st="publish">Publish</li></ul>
+            <a class="proj-link" href="https://github.com/aiengineer-labs/finpilot-financial-intelligence-system" target="_blank" rel="noopener">View code on GitHub</a>
           </div>
           <div>
-            <p class="proj-summary">Interviews you for requirements, designs the architecture, splits the work into tasks and writes prompts and AGENTS.md files for Claude Code, Codex, Copilot and Gemini CLI.</p>
+            <p class="proj-summary">Reads a bank or credit-card statement and gives spending and cash-flow advice in which every amount has been checked in code. Advice that fails the check is withheld.</p>
             <ul class="proj-points">
-              <li>Verifies every task with tests and security gates before it counts as done.</li>
-              <li>Dispatches Claude Code, Codex CLI and Gemini CLI to build tasks, then merges the results.</li>
-              <li>Releases ship as attested wheels, checked by SHA-256 and GitHub attestation at install.</li>
+              <li>Deterministic Python owns every number: parsing, recurring charges, anomalies and 30, 60 and 90-day forecasts. Models only label unclear payees and explain the evidence.</li>
+              <li>A plain-code verifier checks each recommendation's amounts, evidence citations and currency. A failed draft gets one critic-led revision, then goes to human review.</li>
+              <li>Statement text is treated as untrusted: injection screening, NeMo input and output rails and Presidio minimization run before anything reaches a model, and every call's tokens, latency and cost land in an audit trail.</li>
             </ul>
-            <p class="proj-stack">Built with Python and uv; works with Anthropic and other model providers.</p>
+            <p class="proj-stack">Built with LangGraph, FastAPI, Next.js, PostgreSQL, NeMo Guardrails, Presidio, Docker and Mesh API.</p>
+          </div>
+        </li>
+        <li id="p-refund">
+          <div>
+            <h3 class="proj-name">Refund Automation Agent</h3>
+            <p class="proj-kind">AI refund desk with human-in-the-loop approval</p>
+            <ul class="stages" aria-label="Loop steps it covers"><li data-st="guard">Guard</li><li data-st="retrieve">Retrieve</li><li data-st="publish">Publish</li></ul>
+            <a class="proj-link" href="https://github.com/mlbala/agentic-refund-automation-hitl" target="_blank" rel="noopener">View code on GitHub</a>
+          </div>
+          <div>
+            <p class="proj-summary">A customer asks for a refund, and an agent looks up the invoice and proposes the amount. Small refunds go straight through. Large ones pause until a reviewer approves or declines them with a written reason.</p>
+            <ul class="proj-points">
+              <li>Business rules live in code, not the prompt: return window, non-refundable items, one refund per invoice and a customer match. A prompt injection in the customer's message still waits for approval, and a test proves it.</li>
+              <li>The agent pauses with LangGraph's interrupt and is checkpointed in PostgreSQL, so a refund awaiting approval survives restarts and resumes on the same thread.</li>
+              <li>Atomic claims and an idempotent resume mean two reviewers, or a double click, can never pay out the same refund twice.</li>
+            </ul>
+            <p class="proj-stack">Built with LangGraph, LangChain, PostgreSQL, SQLAlchemy and Streamlit, with offline tests on fake LLMs.</p>
           </div>
         </li>
         <li id="p-archai">
@@ -778,18 +795,10 @@ li.is-fail .step-status { color: var(--warn); }
       <div class="more">
         <div>
           <h3>More on GitHub</h3>
-          <p class="more-intro">Smaller builds, hackathon entries and hands-on labs.</p>
+          <p class="more-intro">Smaller builds and hands-on labs.</p>
         </div>
         <div>
           <dl>
-            <div>
-              <dt><a href="https://github.com/aiengineer-labs/finpilot-financial-intelligence-system" target="_blank" rel="noopener">FinPilot</a></dt>
-              <dd>Agent Arena 2026 entry. Reads a statement and gives cash-flow advice where code owns every number and an independent verifier checks each recommendation.</dd>
-            </div>
-            <div>
-              <dt><a href="https://github.com/mlbala/agentic-refund-automation-hitl" target="_blank" rel="noopener">Refund Automation Agent</a></dt>
-              <dd>LangGraph ReAct agent with human-in-the-loop approval for large refunds. Business rules are enforced in code, and state survives restarts in PostgreSQL.</dd>
-            </div>
             <div>
               <dt><a href="https://github.com/mlbala/simple-react-agent" target="_blank" rel="noopener">simple-react-agent</a></dt>
               <dd>A small, readable ReAct chatbot that chooses between its own knowledge, Tavily web search and a calculator.</dd>
@@ -1015,12 +1024,13 @@ li.is-fail .step-status { color: var(--warn); }
   var A = function (label, href) { return { label: label, href: href }; };
   var deep = A("DeepDive", "#p-deepdive"), hive = A("Research Hive", "#p-research-hive"),
       arie = A("ARIE", "#p-arie"), cold = A("Cold Chain Control Tower", "#p-cold-chain"),
-      arch = A("ArchAI", "#p-archai"), aipm = A("aipm", "#p-aipm"),
+      arch = A("ArchAI", "#p-archai"), fin = A("FinPilot", "#p-finpilot"),
+      refund = A("Refund Automation Agent", "#p-refund"),
       lab = A("AI Guardrails Lab", "https://github.com/mlbala/ai-guardrails-lab");
   var info = {
     guard: { n: 1, name: "Guard", head: "Screen what comes in.",
       body: "Input guardrails check each request before any agent acts on it: prompt-injection screens, scope checks and role-based tool permissions. The same idea applies on the way out.",
-      where: [deep, hive, lab] },
+      where: [deep, refund, hive, lab] },
     plan: { n: 2, name: "Plan", head: "Break the question into work.",
       body: "A planner or director agent splits the question into tasks and hands them to specialist agents. Loops are bounded, so a confused agent can't run forever.",
       where: [hive, deep, arch] },
@@ -1032,10 +1042,10 @@ li.is-fail .step-status { color: var(--warn); }
       where: [cold, hive, arie] },
     verify: { n: 5, name: "Verify", head: "Check every claim against its source.",
       body: "The draft is split into atomic claims. Each must match a verbatim span in its cited source, and an entailment check confirms the quote really supports it. Anything unsupported goes back for better evidence.",
-      where: [deep, arie, hive, aipm] },
+      where: [deep, arie, fin, hive] },
     publish: { n: 6, name: "Publish", head: "Ship only what survived, and log everything.",
       body: "Only verified claims reach the reader. Every model call, tool call and verdict lands in an append-only audit log, so any answer can be traced after the fact.",
-      where: [deep, cold] }
+      where: [deep, fin, cold] }
   };
   var seq = [["guard"], ["plan"], ["retrieve"], ["draft"], ["verify", "fail"], ["retrieve", "loop"], ["draft"], ["verify", "pass"], ["publish"]];
   var spend = [0.06, 0.14, 0.3, 0.42, 0.5, 0.64, 0.74, 0.82, 0.86];
