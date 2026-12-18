@@ -303,12 +303,6 @@ ul { padding: 0; list-style: none; }
 .skills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 40px; }
 .skills h3 { font-size: 18px; font-weight: 650; letter-spacing: -0.01em; padding-top: 14px; border-top: 2px solid var(--ink); }
 .skills p { margin-top: 10px; font-size: 16px; color: var(--ink-2); line-height: 1.6; }
-.now { margin: 0 0 28px; padding: 28px; border: 1px solid var(--rule); border-radius: 16px; background: var(--panel); display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 32px; }
-.now h3 { font-size: 16px; font-weight: 600; color: var(--found); display: flex; align-items: center; gap: 8px; }
-.now h3::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--found); }
-.now .now-name { margin-top: 6px; font-size: clamp(24px, 2.4vw, 30px); line-height: 1.15; letter-spacing: -0.02em; font-weight: 700; }
-.now p { font-size: 18px; max-width: 36em; }
-.now .proj-stack { font-size: 15px; }
 
 /* Mentorship */
 .mentor { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 32px; }
@@ -338,7 +332,7 @@ ul { padding: 0; list-style: none; }
   70% { box-shadow: 0 0 0 9px transparent; }
   100% { box-shadow: 0 0 0 0 transparent; }
 }
-.status::before, .now h3::before { animation: pulse 2.4s ease-out infinite; }
+.status::before { animation: pulse 2.4s ease-out infinite; }
 
 /* Loop stage colors (values are with the other colors at the top) */
 [data-st="guard"] { --c: var(--st-guard); }
@@ -415,7 +409,7 @@ li.is-fail .step-status { color: var(--warn); }
 .impact span { display: block; margin-top: 8px; font-size: 14px; line-height: 1.35; color: var(--ink-2); }
 
 @media (prefers-reduced-motion: reduce) {
-  .status::before, .now h3::before { animation: none; }
+  .status::before { animation: none; }
   .step, .budget-fill, .loop-back, .loop-steps li::before { transition: none; }
   li.is-active .step { transform: none; }
   .evidence.is-auto .ev-timer { animation: none; opacity: 0; }
@@ -431,7 +425,7 @@ li.is-fail .step-status { color: var(--warn); }
   .evidence { order: 4; position: relative; top: auto; margin-top: 28px; }
   .status { order: 5; }
   .actions { order: 6; }
-  .section-head, .projects > li, .more, .roles > li, .now, .mentor, .loop-intro { grid-template-columns: 1fr; gap: 14px; }
+  .section-head, .projects > li, .more, .roles > li, .mentor, .loop-intro { grid-template-columns: 1fr; gap: 14px; }
   .skills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .site-head .wrap { column-gap: 20px; }
   .site-nav ul { gap: 22px; }
@@ -655,18 +649,6 @@ li.is-fail .step-status { color: var(--warn); }
           <div class="loop-controls">
             <button class="loop-toggle" type="button" aria-pressed="false">Pause</button>
           </div>
-        </div>
-      </div>
-
-      <div class="now">
-        <div>
-          <h3>Currently building</h3>
-          <p class="now-name">LearnLens AI</p>
-        </div>
-        <div>
-          <p>An evidence-grounded learning companion for YouTube and transcript content. It turns a playlist into notes and layered summaries, and answers questions with citations back to the source.</p>
-          <p class="proj-stack">Built with Next.js, FastAPI, Celery, Neon Postgres and Qdrant Cloud.</p>
-          <a class="proj-link" href="https://github.com/mlbala/learnlens-ai" target="_blank" rel="noopener">Follow the build on GitHub</a>
         </div>
       </div>
 
